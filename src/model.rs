@@ -2,7 +2,7 @@ use crate::errors::ExperaiError;
 use candle_core::{DType, Device, Tensor, Var, D};
 use candle_nn::{linear_no_bias, Dropout, Embedding, Linear, Module, VarBuilder, VarMap};
 use rand::rngs::StdRng;
-use rand::{Rng, SeedableRng};
+use rand::{RngExt, SeedableRng};
 use tracing::{debug, info, trace};
 
 #[cfg(feature = "cuda")]
@@ -171,8 +171,8 @@ pub fn build_model(config: &ModelConfig, vb: VarBuilder) -> Result<TransformerMo
 /// sequence regardless of the seed passed to it. Sampling here, with our own
 /// `StdRng`, is what actually makes `seed` reproducible.
 fn sample_normal(rng: &mut StdRng, mean: f64, std: f64) -> f32 {
-    let u1: f64 = rng.gen_range(f64::EPSILON..1.0);
-    let u2: f64 = rng.gen_range(0.0..1.0);
+    let u1: f64 = rng.random_range(f64::EPSILON..1.0);
+    let u2: f64 = rng.random_range(0.0..1.0);
     let z0 = (-2.0 * u1.ln()).sqrt() * (2.0 * std::f64::consts::PI * u2).cos();
     (mean + std * z0) as f32
 }
