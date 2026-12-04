@@ -215,8 +215,8 @@ pub fn sample_top_k_top_p(logits: &candle_core::Tensor, top_k: usize, top_p: f64
         .collect();
 
     // Categorical sampling: draw a uniform random value and walk the CDF.
-    let mut rng = rand::thread_rng();
-    let r: f32 = rand::Rng::gen_range(&mut rng, 0.0..1.0);
+    let mut rng = rand::rng();
+    let r: f32 = rand::RngExt::random_range(&mut rng, 0.0..1.0);
     let mut cum = 0.0;
     for (i, &p) in probs.iter().enumerate() {
         cum += p;
