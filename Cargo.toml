@@ -30,7 +30,7 @@ rand = "0.8"
 regex = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync"] }
 tokio-util = "0.7"
-atrium-api = "0.25"
+atrium-api = "0.26"
 atrium-xrpc = "0.12"
 atrium-xrpc-client = { version = "0.5", features = ["reqwest"] }
 chrono = { version = "0.4", features = ["serde"] }
