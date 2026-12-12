@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.svg" alt="Experai" width="160">
+</p>
+
 # Experai
 
 A small language model training toolkit built in Rust using the Candle ML framework with CUDA/Metal acceleration.
