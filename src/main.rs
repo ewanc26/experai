@@ -350,7 +350,6 @@ fn main() -> Result<()> {
     // With --json, keep stdout machine-readable: send logs to stderr.
     init_logger(log_level, false, cli.json)?;
 
-    // Dispatch to the appropriate command handler.
     match command {
         Commands::Train {
             model,

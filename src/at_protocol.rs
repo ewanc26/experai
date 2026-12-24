@@ -401,10 +401,6 @@ pub async fn load_at_protocol_dataset(config: ATProtocolConfig) -> Result<Vec<AT
     Ok(dataset.samples)
 }
 
-// ---------------------------------------------------------------------------
-// Authenticated publishing of model weights
-// ---------------------------------------------------------------------------
-
 /// Default blob chunk size (1 MB). AT Protocol PDS servers enforce a per-blob
 /// size limit of roughly 1 MB, so large checkpoint files must be split.
 pub const DEFAULT_BLOB_CHUNK_SIZE: usize = 1_000_000;

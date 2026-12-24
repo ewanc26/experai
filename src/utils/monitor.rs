@@ -182,7 +182,7 @@ impl SystemLoadMonitor {
         let swap = self.ema_swap;
         let c = &self.config;
 
-        // ── Priority 1: Swap / free-memory emergency ──────────────
+        // Priority 1: Swap / free-memory emergency
         // If swap is being used at all, or free memory is below the minimum,
         // we need to pause and let the system recover.  This is the hard
         // brake — training must never cause the OS to swap.
@@ -200,7 +200,7 @@ impl SystemLoadMonitor {
             };
         }
 
-        // ── Priority 2: Any swap usage or critical CPU/mem ─────────
+        // Priority 2: Any swap usage or critical CPU/mem
         if swap > c.swap_warn || cpu > c.cpu_crit || mem > c.mem_crit {
             let reason = if swap > c.swap_warn {
                 format!(
@@ -224,7 +224,7 @@ impl SystemLoadMonitor {
             };
         }
 
-        // ── Priority 3: Warning-level CPU or memory ──────────────
+        // Priority 3: Warning-level CPU or memory
         if cpu > c.cpu_warn || mem > c.mem_warn {
             // Interpolate: the closer to crit, the more we throttle.
             let pressure = ((cpu - c.cpu_warn) / (c.cpu_crit - c.cpu_warn).max(0.01))
