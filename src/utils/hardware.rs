@@ -204,8 +204,6 @@ impl AutoTuner {
         sys.global_cpu_info().cpu_usage() / 100.0
     }
 
-    // ── GPU presets ──────────────────────────────────────────────
-
     /// Large VRAM (>=12 GB), system idle — maximum throughput.
     fn gpu_max() -> AutoTuneConfig {
         AutoTuneConfig {
@@ -265,8 +263,6 @@ impl AutoTuner {
             max_grad_norm: 1.0,
         }
     }
-
-    // ── CPU presets ──────────────────────────────────────────────
 
     /// CPU-only, system idle — large batch, f32.
     fn cpu_aggressive() -> AutoTuneConfig {

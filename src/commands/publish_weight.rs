@@ -38,7 +38,6 @@ pub fn run(
         model_config.vocab_size, model_config.hidden_size, model_config.num_layers
     );
 
-    // Build the publish configuration.
     let config = ATProtocolPublishConfig {
         pds_url,
         handle: handle.clone(),
