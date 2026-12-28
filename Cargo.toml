@@ -34,7 +34,7 @@ atrium-api = "0.26"
 atrium-xrpc = "0.12"
 atrium-xrpc-client = { version = "0.5", features = ["reqwest"] }
 chrono = { version = "0.4", features = ["serde"] }
-sysinfo = "0.30"
+sysinfo = "0.40"
 tokio-tungstenite = { version = "0.30", features = ["rustls-tls-native-roots"] }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots"] }
 futures-util = "0.3"
